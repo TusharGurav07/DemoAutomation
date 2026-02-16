@@ -71,6 +71,7 @@ public class LoginTest {
        driver.findElement(By.id("newsletter")).click();
        driver.findElement(By.id("optin")).click();
        
+       System.out.println("Test Case Done");
        
        
        
