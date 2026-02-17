@@ -11,8 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 
 public class LoginTest {
 
+
+
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+
+
 		WebDriver driver=new ChromeDriver();
        driver.get("https://automationexercise.com/");
        driver.manage().window().maximize();
@@ -70,10 +73,30 @@ public class LoginTest {
        //CheckBoxs
        driver.findElement(By.id("newsletter")).click();
        driver.findElement(By.id("optin")).click();
+      
+       //Address Information
+       driver.findElement(By.id("first_name")).sendKeys("Tushar");
+       driver.findElement(By.id("last_name")).sendKeys("Gurav");
+       driver.findElement(By.id("company")).sendKeys("Cognizant");
        
-       System.out.println("Test Case Done");
+       driver.findElement(By.id("address1")).sendKeys("Pune");
+       driver.findElement(By.id("address2")).sendKeys("Maharashtra");
        
+       WebElement country=driver.findElement(By.id("country"));
+       Select s2=new Select(country);
+       s2.selectByVisibleText("India");
        
+       driver.findElement(By.id("state")).sendKeys("");
+       driver.findElement(By.id("city")).sendKeys("Pune");
+       driver.findElement(By.id("zipcode")).sendKeys("41****");
+       driver.findElement(By.id("mobile_number")).sendKeys("8767339747");
+       
+       driver.findElement(By.xpath("//button[@data-qa=\"create-account\"]")).click();
+       
+       //Continue
+       driver.findElement(By.xpath("//a[@data-qa=\"continue-button\"]")).click();
+       
+       System.out.println("Register Succesfully..");
        
        
 		
